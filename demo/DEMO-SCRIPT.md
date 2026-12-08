@@ -25,14 +25,24 @@ cd src
 python3 -m pulse.run --limit 20 --out ../examples/brief-$(date +%F).md
 ```
 
-The live run prints the mode (`LIVE`), the credit count per call, and
+Or, with the key in the Secure Vault, run the connector live runner
+(`~/workspace/custom-connectors/custom.coinmarketcap/bin/pulse_live_run.py`)
+via `demo/run-demo-live.sh`, which captures the whole terminal session;
+`demo/render-live-video.py` turns that capture into the video. The
+live run prints the mode (`LIVE`), the credit count per call, and
 the verdict totals. Never show the key on screen — `.env` is gitignored
 and the program never prints it.
 
 ## What the shipped demo video shows
 
-`demo/pulse-scout-demo.mp4` (if present) is a terminal walkthrough
-rendered from a real `--mock` run of this exact code — every line on
-screen is actual program output. The brief it produces is stamped
-SAMPLE because it runs on the bundled sample payloads; the live run
-with a key produces a real brief with the same layout.
+`demo/pulse-scout-demo.mp4` (45 s, 1280×720) is a terminal
+walkthrough rendered from a real **LIVE** run of this exact code on
+9 Dec 2026 (05:46 WIB): 19 unit tests passing, the live run screening
+20 newly listed coins from the CoinMarketCap API (2 HOT · 0 WATCH ·
+18 SKIP, 1 credit used), and the live brief it wrote. Every line on
+screen is actual program output — including the honest `trending
+failed (HTTP 403)` line, because the free plan blocks that endpoint
+(see README "Got in the way"). Rendered with
+`demo/render-live-video.py` from the captured output of
+`demo/run-demo-live.sh`; the previous mock-based video was replaced
+by this live one. The brief in the video is a real brief, not SAMPLE.
