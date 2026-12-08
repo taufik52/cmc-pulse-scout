@@ -71,10 +71,23 @@ class Client:
 
         Costs credits on the free plan (1 credit per call + 1 per 100
         results); a run with limit=20 costs a couple of credits.
+
+        Plan note (verified live 9 Dec 2026): the free Basic plan
+        returns 403 for /v1/cryptocurrency/listings/new, so this falls
+        back to /v1/cryptocurrency/listings/latest sorted by
+        date_added desc — the same newest-first feed, from an endpoint
+        the free plan does support.
         """
-        return self._get("/v1/cryptocurrency/listings/new", {
-            "limit": limit, "sort": "date_added", "sort_dir": "desc",
-        })
+        try:
+            return self._get("/v1/cryptocurrency/listings/new", {
+                "limit": limit, "sort": "date_added", "sort_dir": "desc",
+            })
+        except CMCError as e:
+            if e.status != 403:
+                raise
+            return self._get("/v1/cryptocurrency/listings/latest", {
+                "limit": limit, "sort": "date_added", "sort_dir": "desc",
+            })
 
     # -- Per-coin detail ---------------------------------------------------
     def quotes_latest(self, ids: list[int]) -> dict:

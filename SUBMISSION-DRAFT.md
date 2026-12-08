@@ -55,36 +55,43 @@ SAMPLE. 19 unit tests, all passing, no network.
 Auth: `X-CMC_PRO_API_KEY` header, base
 `https://pro-api.coinmarketcap.com`. A live run makes 3 calls and costs
 a couple of credits on the free Basic plan. Visible evidence of a real
-API call: the code in `src/pulse/client.py`, the sample raw response in
-`examples/api-response-listings-new.json`, and the demo video showing
-the run. A live run with a key is still pending (see Gates below) —
-the mock run uses the exact same code path with bundled sample payloads.
+API call: the code in `src/pulse/client.py`, the live brief
+`examples/brief-2026-12-09-live.md` (20 real coins screened 9 Dec 2026
+05:44 UTC — 2 HOT, 18 SKIP; market context $1,724.91B total cap,
+$65.80B 24h volume), and the demo video showing the run. The sample
+raw response is in `examples/api-response-listings-new.json`; the live
+brief was produced by the exact same code path with live data.
 
 ## What the API made possible — and where it got in the way
 
-Made possible: one feed (`listings/new`) carries everything a
-new-listing screener needs in a single call, so a full run costs only a
-couple of credits; `date_added` + `sort=date_added` make "what is new"
-trivial to ask.
+Made possible: one feed carries everything a new-listing screener
+needs in a single call, so a full run costs only a couple of credits
+(verified: 1 credit for 20 coins); `date_added` + `sort=date_added`
+make "what is new" trivial to ask.
 
-Got in the way: no single "new listings with full quotes" call —
-per-coin detail needs a second `quotes/latest` call by id; the sandbox
-was unreachable from the build network (connection dropped), so request
-shapes were verified against the documented schema + mock payloads;
-`listings/new` carries no holder or liquidity-depth data, so
-concentration risk cannot be checked the way an on-chain screener can.
+Got in the way (verified live 9 Dec 2026): the free Basic plan
+returns **403 for `/v1/cryptocurrency/listings/new` and for
+`/v1/cryptocurrency/trending/latest`** ("Your API Key subscription
+plan doesn't support this endpoint"). The client now falls back to
+`/v1/cryptocurrency/listings/latest` sorted by `date_added` desc for
+the same newest-first feed, and runs without trending enrichment when
+that endpoint is blocked — so the scout works fully on the free plan,
+minus the trending boost. The sandbox host was unreachable from the
+build network (connection dropped), so request shapes were verified
+against the documented schema + mock payloads. `listings/new` carries
+no holder or liquidity-depth data, so concentration risk cannot be
+checked the way an on-chain screener can.
 
 ## Gates — what is still missing before submit
 
-- [ ] **CMC API key (live evidence):** no key exists yet. Cipoz creates
-  a free account at https://coinmarketcap.com/api/ (Basic, no card),
-  puts the key in `.env` as `CMC_API_KEY`, runs
-  `python3 -m pulse.run --limit 20 --out examples/brief-$(date +%F).md`,
-  and replaces the SAMPLE brief with the live one. Then registers on
+- [x] **CMC API key (live evidence):** DONE 9 Dec 2026 ~05:45 WIB —
+  key connected via Secure Vault; live run screened 20 real coins
+  (2 HOT: ZHIPUB 75, TENCENTB 70; 18 SKIP), 1 credit used. Live brief:
+  `examples/brief-2026-12-09-live.md`. Cipoz should still register on
   DoraHacks with the same email to get the Startup-tier upgrade.
 - [ ] **Demo video upload:** upload `demo/pulse-scout-demo.mp4` to
-  YouTube (or re-record the live run once the key exists — better) and
-  paste the link above.
+  YouTube (or re-record the live run — better, now that live data
+  exists) and paste the link above.
 - [ ] **X post:** from Cipoz's phone — DoraHacks submission link +
   demo video link + #BuildwithCMC; paste the post URL into the form.
 - [ ] **Submit on DoraHacks** before 10 Dec 2026 06:59 WIB.

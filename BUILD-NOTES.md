@@ -59,3 +59,21 @@ call". Begitu Cipoz memasang key dan live run jalan (±10 menit kerja),
 semua syarat terpenuhi dan entri bisa disubmit jauh sebelum tenggat.
 Tanpa live run, entri tetap bisa disubmit tapi lemah di kriteria
 "Does it work" (30 poin) karena bukti yang ditampilkan hanya mock.
+
+## Live run — 9 Des 2026 ~05:44 WIB (key connected)
+
+- Key CMC terhubung via Secure Vault (custom.coinmarketcap; key info:
+  plan 15.000 credits/bulan, 0 terpakai, reset 1 Jan 2027). Live run
+  lewat connector helper (surrogate, key tidak pernah dibaca/dicetak).
+- Temuan plan (terverifikasi live): free plan 403 untuk
+  `/v1/cryptocurrency/listings/new` DAN `/v1/cryptocurrency/trending/latest`.
+  Perbaikan: `client.listings_new()` fallback ke `listings/latest`
+  sort=date_added desc; trending enrichment dilewati bila 403
+  (run_live sudah menanganinya). Test tetap 19/19.
+- Live run limit 20: **2 HOT (ZHIPUB 75, TENCENTB 70 — tokenized
+  bStocks, listed 30 Nov), 0 WATCH, 18 SKIP; 1 credit terpakai.**
+  Brief live: `examples/brief-2026-12-09-live.md`. Market context live:
+  total cap $1.724,91B, 24h volume $65,80B.
+- README + SUBMISSION-DRAFT diperbarui dengan bukti live + catatan
+  API feedback (403 plan). Sisa gerbang: upload video YouTube, post X,
+  submit DoraHacks sebelum 10 Des 06:59 WIB.

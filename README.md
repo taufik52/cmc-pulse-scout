@@ -60,14 +60,17 @@ Auth: header `X-CMC_PRO_API_KEY`, base `https://pro-api.coinmarketcap.com`.
 The client also supports the sandbox base (`--sandbox`) for
 request-shape checks without spending credits.
 
-Example of a real API call (from the mock run — same code path, sample
-payload; see `examples/api-response-listings-new.json`):
+Example of a real API call (live run 9 Dec 2026, 20 coins screened —
+see `examples/brief-2026-12-09-live.md`):
 
 ```
-GET /v1/cryptocurrency/listings/new?limit=5&sort=date_added&sort_dir=desc
+GET /v1/cryptocurrency/listings/latest?limit=20&sort=date_added&sort_dir=desc
 X-CMC_PRO_API_KEY: <your key>
-→ 200, data[0].symbol = "AUR", quote.USD.volume_24h = 5210400, ...
+→ 200, data[0].symbol = "NODAL", 1 credit used
 ```
+
+(The live feed uses `listings/latest` sorted by `date_added` — see
+"Got in the way" below for why.)
 
 ## What the API made possible — and where it got in the way
 
@@ -78,6 +81,14 @@ credits. The `date_added` + `sort=date_added` parameters make the
 "what is new" question trivial to ask.
 
 **Got in the way:**
+- The free Basic plan returns **403 for
+  `/v1/cryptocurrency/listings/new` and
+  `/v1/cryptocurrency/trending/latest`** ("Your API Key subscription
+  plan doesn't support this endpoint", verified live 9 Dec 2026).
+  The client falls back to `/v1/cryptocurrency/listings/latest`
+  sorted by `date_added` desc for the same newest-first feed, and
+  skips trending enrichment when that endpoint is blocked — the scout
+  runs fully on the free plan, minus the trending boost.
 - There is no single "new listings with full quotes" call: per-coin
   detail needs a second call to `quotes/latest` by id, which costs
   extra credits for every coin screened.
@@ -100,6 +111,7 @@ src/pulse/mock_data.py     bundled sample payloads (--mock mode)
 src/pulse/run.py           CLI entry point
 tests/                     19 unit tests, no network
 examples/brief-2026-12-09.md   sample brief (mock run, stamped SAMPLE)
+examples/brief-2026-12-09-live.md   LIVE brief (20 real coins, 2 HOT / 18 SKIP, 9 Dec 2026)
 examples/api-response-listings-new.json   sample raw response
 demo/                      demo script + how to record it
 ```
