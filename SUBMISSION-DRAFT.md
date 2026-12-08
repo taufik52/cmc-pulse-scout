@@ -1,8 +1,11 @@
 # DoraHacks submission draft — Pulse Scout
 
-**STATUS: DRAFT — do NOT submit yet.** DoraHacks submission + the X post
-need Cipoz (account + form + phone). Fill in the bracketed fields,
-review, then submit before **10 Dec 2026 06:59 WIB** (9 Dec 23:59 UTC).
+**STATUS: BUILD CREATED, SUBMISSION DRAFT READY — do NOT submit final yet.**
+Build publik: https://dorahacks.io/build/53772 (terverifikasi 9 Des 2026 ~06:03 WIB).
+Form "Build Submission" terisi sebagai draf (Track: AI Agents and Automation,
+teammates: No). Yang kurang: URL postingan X (wajib) + centang Terms of Use
+dan Participant Agreement. Submit final ("Submit for Review") sebelum
+**10 Dec 2026 06:59 WIB**.
 
 ## Form fields
 
@@ -15,9 +18,13 @@ review, then submit before **10 Dec 2026 06:59 WIB** (9 Dec 23:59 UTC).
 - **Demo video:** https://youtu.be/GzYvnoOgWnM (Unlisted, channel "cape dong",
   uploaded 9 Dec 2026; 45 s terminal walkthrough rendered from a real
   LIVE run — every line is actual program output, see demo/DEMO-SCRIPT.md)
-- **X/Twitter post:** [Cipoz posts from his phone with the DoraHacks
-  submission link + demo video link + #BuildwithCMC, then pastes the
-  post URL into the form]
+- **DoraHacks Build (public):** https://dorahacks.io/build/53772 — "Pulse Scout —
+  a new-listings scout on CoinMarketCap data". Registered as capedong6
+  (capedong6@gmail.com, GitHub taufik52 Verified, X @DongCape). Contact
+  info: Telegram @cipo420, Discord togok66.
+- **X/Twitter post:** [post dari browser HP Cipoz — link Build di atas +
+  video https://youtu.be/GzYvnoOgWnM + #BuildwithCMC; URL postingan
+  ditempel ke form submission]
 
 ## Description (paste into the form)
 
