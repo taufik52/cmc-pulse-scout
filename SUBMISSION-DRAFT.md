@@ -12,9 +12,9 @@ review, then submit before **10 Dec 2026 06:59 WIB** (9 Dec 23:59 UTC).
   listings, scores each coin on early momentum and market structure,
   and writes a short HOT / WATCH / SKIP brief — paper-only, no trades.
 - **GitHub repository (public):** https://github.com/taufik52/cmc-pulse-scout
-- **Demo video:** [UPLOAD demo/pulse-scout-demo.mp4 to YouTube, paste link here]
-  (45 s terminal walkthrough rendered from a real LIVE run 9 Dec 2026;
-  every line is actual program output — see demo/DEMO-SCRIPT.md)
+- **Demo video:** https://youtu.be/GzYvnoOgWnM (Unlisted, channel "cape dong",
+  uploaded 9 Dec 2026; 45 s terminal walkthrough rendered from a real
+  LIVE run — every line is actual program output, see demo/DEMO-SCRIPT.md)
 - **X/Twitter post:** [Cipoz posts from his phone with the DoraHacks
   submission link + demo video link + #BuildwithCMC, then pastes the
   post URL into the form]
@@ -89,9 +89,9 @@ checked the way an on-chain screener can.
   (2 HOT: ZHIPUB 75, TENCENTB 70; 18 SKIP), 1 credit used. Live brief:
   `examples/brief-2026-12-09-live.md`. Cipoz should still register on
   DoraHacks with the same email to get the Startup-tier upgrade.
-- [ ] **Demo video upload:** upload `demo/pulse-scout-demo.mp4` to
-  YouTube (or re-record the live run — better, now that live data
-  exists) and paste the link above.
+- [x] **Demo video upload:** DONE 9 Dec 2026 ~05:51 WIB — live demo
+  uploaded Unlisted to channel "cape dong": https://youtu.be/GzYvnoOgWnM
+  (link sudah ditempel di atas).
 - [ ] **X post:** from Cipoz's phone — DoraHacks submission link +
   demo video link + #BuildwithCMC; paste the post URL into the form.
 - [ ] **Submit on DoraHacks** before 10 Dec 2026 06:59 WIB.
