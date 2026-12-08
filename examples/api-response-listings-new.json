@@ -1,0 +1,111 @@
+{
+  "status": {
+    "timestamp": "2026-12-09T00:00:00.000Z",
+    "error_code": 0,
+    "error_message": null,
+    "elapsed": 10,
+    "credit_count": 2
+  },
+  "data": [
+    {
+      "id": 90001,
+      "name": "Aurora Finance",
+      "symbol": "AUR",
+      "slug": "aurora-finance",
+      "date_added": "2026-12-08T10:00:00.000Z",
+      "circulating_supply": 42000000,
+      "total_supply": 100000000,
+      "max_supply": 100000000,
+      "quote": {
+        "USD": {
+          "price": 0.1842,
+          "market_cap": 7736400,
+          "volume_24h": 5210400,
+          "percent_change_24h": 34.6,
+          "percent_change_7d": 41.2,
+          "percent_change_30d": 41.2
+        }
+      }
+    },
+    {
+      "id": 90002,
+      "name": "Nebula Protocol",
+      "symbol": "NEB",
+      "slug": "nebula-protocol",
+      "date_added": "2026-12-07T14:30:00.000Z",
+      "circulating_supply": 8500000,
+      "total_supply": 500000000,
+      "max_supply": 1000000000,
+      "quote": {
+        "USD": {
+          "price": 0.0621,
+          "market_cap": 527850,
+          "volume_24h": 182300,
+          "percent_change_24h": 8.4,
+          "percent_change_7d": -12.5,
+          "percent_change_30d": -12.5
+        }
+      }
+    },
+    {
+      "id": 90003,
+      "name": "Quantum Leap",
+      "symbol": "QLP",
+      "slug": "quantum-leap",
+      "date_added": "2026-12-06T09:15:00.000Z",
+      "circulating_supply": 120000000,
+      "total_supply": 200000000,
+      "max_supply": 200000000,
+      "quote": {
+        "USD": {
+          "price": 0.431,
+          "market_cap": 51720000,
+          "volume_24h": 940000,
+          "percent_change_24h": -6.2,
+          "percent_change_7d": 18.9,
+          "percent_change_30d": 18.9
+        }
+      }
+    },
+    {
+      "id": 90004,
+      "name": "PixelVerse",
+      "symbol": "PXV",
+      "slug": "pixelverse",
+      "date_added": "2026-12-05T18:45:00.000Z",
+      "circulating_supply": 3000000,
+      "total_supply": 1000000000,
+      "max_supply": 1000000000,
+      "quote": {
+        "USD": {
+          "price": 0.0041,
+          "market_cap": 12300,
+          "volume_24h": 820,
+          "percent_change_24h": -61.3,
+          "percent_change_7d": -74.0,
+          "percent_change_30d": -74.0
+        }
+      }
+    },
+    {
+      "id": 90005,
+      "name": "DustCoin",
+      "symbol": "DUST",
+      "slug": "dustcoin",
+      "date_added": "2026-12-08T22:00:00.000Z",
+      "circulating_supply": 0,
+      "total_supply": 0,
+      "max_supply": null,
+      "quote": {
+        "USD": {
+          "price": 0.0,
+          "market_cap": 0,
+          "volume_24h": 0,
+          "percent_change_24h": 0.0,
+          "percent_change_7d": 0.0,
+          "percent_change_30d": 0.0
+        }
+      }
+    }
+  ]
+}
