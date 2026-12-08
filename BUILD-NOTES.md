@@ -77,3 +77,16 @@ Tanpa live run, entri tetap bisa disubmit tapi lemah di kriteria
 - README + SUBMISSION-DRAFT diperbarui dengan bukti live + catatan
   API feedback (403 plan). Sisa gerbang: upload video YouTube, post X,
   submit DoraHacks sebelum 10 Des 06:59 WIB.
+
+## Video demo live — 9 Des 2026 ~05:46 WIB
+
+- Video demo direkam ulang dari LIVE run (bukan mock): `demo/run-demo-live.sh`
+  (test 19/19 + live run limit 20 + cuplikan brief) → `demo/render-live-video.py`
+  → `demo/pulse-scout-demo.mp4`, 45,3 dtk, 1280x720, 10 fps, 288 KB.
+  Setiap baris di layar adalah output program asli, termasuk baris jujur
+  `trending failed (HTTP 403)`. Frame dicek visual (awal/tengah/akhir).
+  Commit eca4ecd, sudah push.
+- Sisa gerbang (butuh browser + tangan Cipoz): upload video ke YouTube
+  channel "cape dong" sebagai Unlisted; registrasi DoraHacks (email akun
+  CMC diasumsikan capedong6@gmail.com — BELUM terverifikasi); isi draf
+  submission; post X dari HP Cipoz; submit final sebelum 10 Des 06:59 WIB.
